@@ -21,6 +21,9 @@ const TONLAR = ['Beyaz', 'Bej ve krem', 'Gri', 'Siyah', 'Kahve', 'Renkli'];
 const YUZEYLER = ['Parlak', 'Mat', 'İpeksi'];
 const VITRIN = ['maxton-verde-luna', 'maxton-lemurian-blue', 'maxton-taj-mahal', 'maxton-golden-dust', 'maxton-black-calacatta', 'maxton-lustre', 'maxton-patagonia', 'maxton-traverten-beige'];
 
+// Telefonda ana sayfanın üstünde kayan şerit
+const SERIT = ['maxton-calacatta-oro', 'coante-blue-mountain', 'maxton-lemurian-blue', 'lamar-crema-nova', 'belenco-calacatta-atlas', 'maxton-verde-luna', 'lamar-sahara-noir', 'florim-marble-mahal', 'maxton-golden-dust', 'coante-arte-black', 'maxton-traverten-beige', 'lamar-versace-gold', 'maxton-patagonia', 'belenco-montana', 'maxton-lustre', 'coante-orange-bourbon'];
+
 const ISLER = [
   { ad: 'Mutfak tezgahı', g: ['maxton-calacatta-oro', 1], y: 'Tezgah, ada ve tezgah arası. Eviye ve ocak yerleri ölçünüze göre açılır.', s: 'Dolapların yerleşimi, eviye ve ocak modeli' },
   { ad: 'Banyo tezgahı', g: ['maxton-ordesa', 1], y: 'Lavabo tezgahı, ayna altı ve duvar kaplaması. Lavabo tezgahın üstüne ya da altına gelebilir.', s: 'Lavabo tipi, dolap genişliği ve derinliği' },
@@ -60,7 +63,11 @@ function kur(RENKLER, ORTAM) {
   function anaSayfa() {
     const v = VITRIN.map(bul).filter(Boolean), h = v[0];
     const say = a => R.filter(a).length;
-    return `<section class="kahraman"><div class="sahne" id="sahne">${img(h.id, 's2', 'Verde Luna porselen tezgahlı mutfak', 1)}</div>
+    const oge = (r, kopya) => `<a href="${url('renk-' + r.id)}"${kopya ? ' tabindex="-1" aria-hidden="true"' : ''}>${img(r.id, 't', '')}<span>${kac(r.n)}</span></a>`;
+    const serit = SERIT.map(bul).filter(Boolean);
+    return `<section class="serit" aria-label="Renk kataloğundan"><p><b>Renk kataloğu</b><a href="${url('katalog')}">${R.length} rengin tümü</a></p>
+<div class="akan">${serit.map(r => oge(r)).join('')}${serit.map(r => oge(r, 1)).join('')}</div></section>
+<section class="kahraman"><div class="sahne" id="sahne">${img(h.id, 's2', 'Verde Luna porselen tezgahlı mutfak', 1)}</div>
 <div class="levha"><h1>Mutfak ve banyo tezgahı, ölçünüze göre</h1>
 <p>Bahçelievler'deki atölyemizde kesiyor, evinize monte ediyoruz.</p>
 <div class="sira"><a class="dugme" href="${wa('Merhaba, tezgah için teklif almak istiyorum.')}" ${dis}>WhatsApp'tan teklif al</a><a class="dugme cizgi" href="${url('katalog')}">Renklere bakın</a></div></div></section>
@@ -155,7 +162,20 @@ ${alan('ilce', 'İlçe', 'autocomplete="address-level2"')}
     kok.addEventListener('input', degis);
     kok.addEventListener('submit', e => { e.preventDefault(); });
     kok.addEventListener('reset', () => { for (const k in F) F[k] = ''; ORTAM.sakla?.({ F, T }); kok.querySelectorAll('#filtre option').forEach(o => o.defaultSelected = !o.value); const q = $('#f_q'); q.defaultValue = ''; $('#sonuc').innerHTML = izgara(); resimle($('#sonuc')); });
-    return { formYaz, yukle: d => { Object.assign(F, d?.F); Object.assign(T, d?.T); }, durum: () => ({ F, T }) };
+    // Şerit kendiliğinden kayar, dokununca durur ve elle kaydırılır
+    const kaydir = () => {
+      const s = $('.akan'); if (!s || !s.offsetWidth || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      let x = 0, once = 0, dur = false;
+      for (const o of ['pointerdown', 'touchstart', 'wheel', 'focusin']) s.addEventListener(o, () => { dur = true; }, { passive: true });
+      const adim = t => {
+        if (dur || !s.isConnected) return;
+        const yari = s.children[s.children.length / 2].offsetLeft - s.children[0].offsetLeft;
+        x += Math.min(t - (once || t), 50) * .03; once = t; if (x >= yari) x -= yari;
+        s.scrollLeft = x; requestAnimationFrame(adim);
+      };
+      requestAnimationFrame(adim);
+    };
+    return { kaydir, formYaz, yukle: d => { Object.assign(F, d?.F); Object.assign(T, d?.T); }, durum: () => ({ F, T }) };
   }
   return { sayfa, bagla, yollar: ['', 'katalog', 'hizmetler', 'iletisim', ...R.map(r => 'renk-' + r.id)], R };
 }

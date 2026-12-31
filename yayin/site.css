@@ -23,6 +23,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .sira{display:flex;flex-wrap:wrap;gap:12px}
 .ince{font-size:14px;color:var(--soluk);margin-top:16px}
 
+.serit{display:none}
 .kahraman{position:relative}
 .sahne img{height:clamp(380px,66vh,680px);object-position:center 60%}
 .levha{position:absolute;left:max(5vw,18px,calc((100vw - 1240px)/2));bottom:0;width:min(500px,90vw);background:var(--zemin);padding:32px 34px 20px 0}
@@ -87,7 +88,13 @@ pre{margin:6px 0 0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:640px){
  body{padding-bottom:68px}
  .ust{flex-wrap:wrap;padding-block:12px 4px;gap:0}.ust nav{width:100%;margin:0 0 0 -10px}
- .sahne img{height:46vh;min-height:280px}
+ .serit{display:block;background:var(--koyu);color:#f3efe9;padding:10px 0 12px}
+ .serit p{display:flex;justify-content:space-between;align-items:center;margin:0;padding:0 18px;max-width:none}
+ .serit p a{color:#a9d6cf;padding:10px 0;font-size:15px}
+ .akan{display:flex;gap:8px;overflow-x:auto;padding-left:18px;scrollbar-width:none}.akan::-webkit-scrollbar{display:none}
+ .akan a{flex:0 0 104px;color:#f3efe9;text-decoration:none;font-size:14px;line-height:1.25}
+ .akan img{height:84px;margin-bottom:6px}.akan span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sahne img{height:38vh;min-height:250px}
  .levha{position:static;width:auto;padding:26px 18px 6px}.levha::before{display:none}
  .plakalar{display:flex;overflow-x:auto;height:200px;margin-right:-18px}.plakalar button{flex:0 0 84px;height:166px}.plakalar button:hover{height:166px}.plakalar button[aria-pressed=true]{height:192px}
  .iki,.detay,.is,.alt{grid-template-columns:minmax(0,1fr)}

@@ -20,7 +20,7 @@ for (const y of s.yollar) {
 ${FONT}<link rel="stylesheet" href="site.css">${y ? '' : `<script type="application/ld+json">${isletme}</script>`}</head><body>
 ${p.html}
 <script src="renkler.js"></script><script src="site.js"></script><script>{const s=kur(RENKLER,${ORTAM_YAYIN}),b=s.bagla(document.body);let d;try{d=JSON.parse(sessionStorage.akca||'null')}catch{}
-if(d){b.yukle(d);if(document.getElementById('filtre')||document.getElementById('teklif')){const g=document.querySelector('.adres iframe')?.outerHTML;document.getElementById('icerik').innerHTML=new DOMParser().parseFromString(s.sayfa(${JSON.stringify(y)}).html,'text/html').getElementById('icerik').innerHTML;if(g)document.querySelector('.adres').insertAdjacentHTML('beforeend',g)}}b.formYaz()}</script></body></html>`);
+if(d){b.yukle(d);if(document.getElementById('filtre')||document.getElementById('teklif')){const g=document.querySelector('.adres iframe')?.outerHTML;document.getElementById('icerik').innerHTML=new DOMParser().parseFromString(s.sayfa(${JSON.stringify(y)}).html,'text/html').getElementById('icerik').innerHTML;if(g)document.querySelector('.adres').insertAdjacentHTML('beforeend',g)}}b.formYaz();b.kaydir()}</script></body></html>`);
 }
 fs.writeFileSync('yayin/renkler.js', 'const RENKLER=' + JSON.stringify(R) + ';');
 for (const f of ['site.js', 'site.css']) { fs.copyFileSync('src/' + f, 'yayin/' + f); fs.copyFileSync('src/' + f, 'onizleme/' + f); }
@@ -49,7 +49,7 @@ const goz=new IntersectionObserver(l=>l.forEach(e=>{if(!e.isIntersecting)return;
 const resimle=k=>k.querySelectorAll('img[data-i]').forEach(x=>goz.observe(x));
 const s=kur(RENKLER,{url:y=>'#'+(y||'ana-sayfa'),img:(i,k,a)=>'<img src="'+bos+'" data-i="'+i+'-'+k+'" alt="'+a+'">'});
 const b=s.bagla(kok,resimle);let ilk=true;
-const ciz=()=>{const y=location.hash.slice(1);if(!ilk&&y==='icerik')return;const p=s.sayfa(y==='ana-sayfa'?'':y);kok.innerHTML=p.html;b.formYaz();resimle(kok);if(!ilk)scrollTo(0,0);ilk=false};
+const ciz=()=>{const y=location.hash.slice(1);if(!ilk&&y==='icerik')return;const p=s.sayfa(y==='ana-sayfa'?'':y);kok.innerHTML=p.html;b.formYaz();resimle(kok);b.kaydir();if(!ilk)scrollTo(0,0);ilk=false};
 addEventListener('hashchange',ciz);
 const h=window.claude?.hot;h?.snapshot?.(()=>b.durum());const basla=d=>{b.yukle(d);ciz()};h?.ready?h.ready(basla):basla(h?.data);
 }</script></body></html>`);
