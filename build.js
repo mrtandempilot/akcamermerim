@@ -4,6 +4,7 @@ const { kur, FIRMA } = require('./src/site.js');
 const R = JSON.parse(fs.readFileSync('colors.json', 'utf8'));
 const ALAN = 'https://akcamermer.com/';
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">';
+const SURUM = require('crypto').createHash('sha1').update(['src/site.css', 'src/site.js', 'colors.json'].map(f => fs.readFileSync(f)).join('')).digest('hex').slice(0, 8);
 const kac = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 for (const d of ['yayin/img', 'onizleme']) { fs.rmSync(d.split('/')[0], { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true }); }
 
@@ -17,9 +18,9 @@ for (const y of s.yollar) {
   const p = s.sayfa(y), dosya = (y || 'index') + '.html', g = y.startsWith('renk-') ? y.slice(5) + '-l' : 'maxton-verde-luna-h';
   fs.writeFileSync('yayin/' + dosya, `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${p.baslik}</title>
 <meta name="description" content="${kac(p.ozet)}"><link rel="canonical" href="${ALAN}${y ? dosya : ''}"><meta property="og:title" content="${kac(p.baslik)}"><meta property="og:description" content="${kac(p.ozet)}"><meta property="og:image" content="${ALAN}img/${g}.webp"><meta property="og:locale" content="tr_TR">
-${FONT}<link rel="stylesheet" href="site.css">${y ? '' : `<script type="application/ld+json">${isletme}</script>`}</head><body>
+${FONT}<link rel="stylesheet" href="site.css?v=${SURUM}">${y ? '' : `<script type="application/ld+json">${isletme}</script>`}</head><body>
 ${p.html}
-<script src="renkler.js"></script><script src="site.js"></script><script>{const s=kur(RENKLER,${ORTAM_YAYIN}),b=s.bagla(document.body);let d;try{d=JSON.parse(sessionStorage.akca||'null')}catch{}
+<script src="renkler.js?v=${SURUM}"></script><script src="site.js?v=${SURUM}"></script><script>{const s=kur(RENKLER,${ORTAM_YAYIN}),b=s.bagla(document.body);let d;try{d=JSON.parse(sessionStorage.akca||'null')}catch{}
 if(d){b.yukle(d);if(document.getElementById('filtre')||document.getElementById('teklif')){const g=document.querySelector('.adres iframe')?.outerHTML;document.getElementById('icerik').innerHTML=new DOMParser().parseFromString(s.sayfa(${JSON.stringify(y)}).html,'text/html').getElementById('icerik').innerHTML;if(g)document.querySelector('.adres').insertAdjacentHTML('beforeend',g)}}b.formYaz();b.kaydir()}</script></body></html>`);
 }
 fs.writeFileSync('yayin/renkler.js', 'const RENKLER=' + JSON.stringify(R) + ';');

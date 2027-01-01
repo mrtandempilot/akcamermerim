@@ -20,6 +20,8 @@ const MARKALAR = {
 const TONLAR = ['Beyaz', 'Bej ve krem', 'Gri', 'Siyah', 'Kahve', 'Renkli'];
 const YUZEYLER = ['Parlak', 'Mat', 'İpeksi'];
 const VITRIN = ['maxton-verde-luna', 'maxton-lemurian-blue', 'maxton-taj-mahal', 'maxton-golden-dust', 'maxton-black-calacatta', 'maxton-lustre', 'maxton-patagonia', 'maxton-traverten-beige'];
+// Ana sayfada kayan mermer sırası: önce vitrin, sonra bunlar (hepsinin mekan fotoğrafı olmalı)
+const SIRA = [...VITRIN, 'maxton-calacatta-oro', 'lamar-marquina', 'maxton-sunray', 'coante-blue-mountain', 'maxton-terra-nova-noche', 'belenco-calacatta-alya', 'maxton-rav', 'lamar-cappuccino-mist', 'maxton-port-laurent', 'coante-calacatta-edera', 'maxton-traverten-desert', 'belenco-babilon', 'maxton-statuario-luxe', 'lamar-versace-gold', 'maxton-corten', 'maxton-silver-cloud'];
 
 // Telefonda ana sayfanın üstünde kayan şerit
 const SERIT = ['maxton-calacatta-oro', 'coante-blue-mountain', 'maxton-lemurian-blue', 'lamar-crema-nova', 'belenco-calacatta-atlas', 'maxton-verde-luna', 'lamar-sahara-noir', 'florim-marble-mahal', 'maxton-golden-dust', 'coante-arte-black', 'maxton-traverten-beige', 'lamar-versace-gold', 'maxton-patagonia', 'belenco-montana', 'maxton-lustre', 'coante-orange-bourbon'];
@@ -59,7 +61,7 @@ function kur(RENKLER, ORTAM) {
   const kart = r => `<a class="kart" href="${url('renk-' + r.id)}">${img(r.id, 't', '')}<b>${kac(r.n)}</b><span>${r.b}${r.c ? ' ' + r.c : ''}, ${MARKALAR[r.b].m.toLowerCase()}</span></a>`;
 
   // İkinci kopya aynalanıp sola eklenir: yazının arkası düz siyah kalmaz
-  const buyuk = r => img(r.id, 'h', `${tam(r)} uygulama görseli`, 1) + img(r.id, 'h', '', 1);
+  const buyuk = r => { const k = VITRIN.includes(r.id) ? 'h' : 's1'; return img(r.id, k, `${tam(r)} uygulama görseli`, 1) + img(r.id, k, '', 1); };
 
   const ust = aktif => `<header class="ust${aktif ? '' : ' saydam'}"><a class="logo" href="${url('')}">${LOGO}</a>
 <nav aria-label="Ana menü">${[['katalog', 'Renkler'], ['hizmetler', 'Hizmetler'], ['iletisim', 'İletişim']].map(([r, a]) => `<a href="${url(r)}"${r === aktif ? ' aria-current="page"' : ''}>${a}</a>`).join('')}</nav>
@@ -76,7 +78,7 @@ function kur(RENKLER, ORTAM) {
 <a class="dugme acik" href="${url('iletisim')}">Teklif formunu aç</a></section>`;
 
   function anaSayfa() {
-    const v = VITRIN.map(bul).filter(Boolean), h = v[0];
+    const v = SIRA.map(bul).filter(Boolean), h = v[0];
     const say = a => R.filter(a).length;
     const oge = (r, kopya) => `<a href="${url('renk-' + r.id)}"${kopya ? ' tabindex="-1" aria-hidden="true"' : ''}>${img(r.id, 't', '')}<span>${kac(r.n)}</span></a>`;
     const serit = SERIT.map(bul).filter(Boolean);
@@ -88,8 +90,8 @@ function kur(RENKLER, ORTAM) {
 <div class="sira"><a class="dugme" href="${wa('Merhaba, tezgah için teklif almak istiyorum.')}" ${dis}>${IK.wa}WhatsApp'tan Teklif Al ${IK.ok}</a><a class="dugme cam" href="${url('katalog')}">${IK.kare}Renkleri Keşfet ${IK.ok}</a></div>
 <p id="sahneAd"><span>Mutfakta görmek için bir taş seçin:</span> <a href="${url('renk-' + h.id)}">${kac(tam(h))}</a></p></div></section>
 <section class="raf" aria-label="Taş seçin, mutfakta görün"><div class="raf-ad"><h2>Mermer Renkleri</h2><p>Zamansız desenler, modern yaşam alanları için.</p></div>
-<div class="plakalar">${v.map((r, i) => `<button type="button" data-v="${r.id}" aria-pressed="${!i}" aria-label="${kac(tam(r))}" title="${kac(tam(r))}">${img(r.id, 'l', '', 1)}</button>`).join('')}</div>
-<div class="oklar"><button type="button" data-adim="-1" aria-label="Önceki taş" disabled>${IK.geri}</button><button type="button" data-adim="1" aria-label="Sonraki taş">${IK.ok}</button></div></section>
+<div class="plakalar">${[0, 1].map(kopya => v.map((r, i) => `<button type="button" data-v="${r.id}" aria-pressed="${!i}" ${kopya ? 'tabindex="-1" aria-hidden="true"' : `aria-label="${kac(tam(r))}"`} title="${kac(tam(r))}">${img(r.id, 't', '', 1)}</button>`).join('')).join('')}</div>
+<div class="oklar"><button type="button" data-adim="-1" aria-label="Önceki taş">${IK.geri}</button><button type="button" data-adim="1" aria-label="Sonraki taş">${IK.ok}</button></div></section>
 <section class="bant"><h2>Rengine göre seçin</h2><div class="tonlar">${TONLAR.map(t => {
       const o = { Beyaz: 'maxton-statuario', 'Bej ve krem': 'maxton-beige-onyx', Gri: 'maxton-mystic-gold', Siyah: 'maxton-sahara-noir', Kahve: 'maxton-terra-nova-noche', Renkli: 'maxton-sunray' }[t];
       const r = bul(o) || R.find(x => x.t === t); return r ? `<a href="${url('katalog')}" data-ton="${t}">${img(r.id, 'l', '')}<span><b>${t}</b>${say(x => x.t === t)} renk</span></a>` : ''; }).join('')}</div></section>
@@ -159,14 +161,17 @@ ${alan('ilce', 'İlçe', 'autocomplete="address-level2"')}
     const formYaz = () => { const g = $('#gonder'); if (g) { $('#metin').textContent = mesaj(); g.href = wa(mesaj()); } };
     kok.addEventListener('click', e => {
       const ok = e.target.closest('[data-adim]');
-      if (ok) { const l = [...kok.querySelectorAll('[data-v]')]; l[l.findIndex(b => b.getAttribute('aria-pressed') === 'true') + +ok.dataset.adim]?.click(); return; }
+      if (ok) {
+        const l = [...kok.querySelectorAll('[data-v]')], n = l.length / 2, i = (l.findIndex(b => b.getAttribute('aria-pressed') === 'true') + +ok.dataset.adim + n) % n;
+        l[i].click(); const s = l[0].parentElement, yari = l[n].offsetLeft - l[0].offsetLeft;
+        // Seçilen taş ortaya gelsin; iki kopyadan yakın olanına git
+        let x = l[i].offsetLeft - l[0].offsetLeft - (s.clientWidth - l[i].offsetWidth) / 2; if (x < 0 || x + yari - s.scrollLeft < s.scrollLeft - x) x += yari;
+        s.dispatchEvent(new Event('bekle')); s.scrollTo({ left: x, behavior: 'smooth' }); return;
+      }
       const a = e.target.closest('[data-ton],[data-mal],[data-renk],[data-is],[data-v]'); if (!a) return;
       const d = a.dataset;
       if (d.v) {
-        const r = bul(d.v); kok.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b === a));
-        const l8 = [...kok.querySelectorAll('[data-v]')], i = l8.indexOf(a);
-        $('[data-adim="-1"]').disabled = !i; $('[data-adim="1"]').disabled = i === l8.length - 1;
-        const s = a.parentElement; s.scrollTo({ left: a.offsetLeft - s.offsetLeft - (s.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+        const r = bul(d.v); kok.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === d.v));
         $('#sahne').innerHTML = buyuk(r); resimle($('#sahne'));
         const l = $('#sahneAd a'); l.textContent = tam(r); l.href = url('renk-' + r.id);
         if (innerWidth <= 640) $('.raf').scrollIntoView({ block: 'end', behavior: 'smooth' }); // telefonda görsel ekranda kalsın
@@ -186,18 +191,25 @@ ${alan('ilce', 'İlçe', 'autocomplete="address-level2"')}
     kok.addEventListener('input', degis);
     kok.addEventListener('submit', e => { e.preventDefault(); });
     kok.addEventListener('reset', () => { for (const k in F) F[k] = ''; ORTAM.sakla?.({ F, T }); kok.querySelectorAll('#filtre option').forEach(o => o.defaultSelected = !o.value); const q = $('#f_q'); q.defaultValue = ''; $('#sonuc').innerHTML = izgara(); resimle($('#sonuc')); });
-    // Şerit kendiliğinden kayar, dokununca durur ve elle kaydırılır
+    // Taş sıraları kendiliğinden ve durmadan kayar. Fare üstündeyken bekler, dokununca birkaç saniye sonra devam eder.
     const kaydir = () => {
-      const s = $('.akan'); if (!s || !s.offsetWidth || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-      let x = 0, once = 0, dur = false;
-      for (const o of ['pointerdown', 'touchstart', 'wheel', 'focusin']) s.addEventListener(o, () => { dur = true; }, { passive: true });
-      const adim = t => {
-        if (dur || !s.isConnected) return;
-        const yari = s.children[s.children.length / 2].offsetLeft - s.children[0].offsetLeft;
-        x += Math.min(t - (once || t), 50) * .03; once = t; if (x >= yari) x -= yari;
-        s.scrollLeft = x; requestAnimationFrame(adim);
-      };
-      requestAnimationFrame(adim);
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      for (const s of kok.querySelectorAll('.akan,.plakalar')) {
+        if (!s.offsetWidth) continue;
+        let x = 0, once = 0, bekle = 0, ustte = false;
+        const dur = () => { bekle = performance.now() + 4000; };
+        for (const o of ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'bekle']) s.addEventListener(o, dur, { passive: true });
+        s.addEventListener('pointerenter', e => { ustte = e.pointerType === 'mouse'; });
+        s.addEventListener('pointerleave', () => { ustte = false; });
+        const adim = t => {
+          if (!s.isConnected) return;
+          const yari = s.children[s.children.length / 2].offsetLeft - s.children[0].offsetLeft;
+          if (ustte || t < bekle || s.querySelector(':focus-visible')) x = s.scrollLeft;
+          else { x += Math.min(t - (once || t), 50) * .035; if (x >= yari) x -= yari; s.scrollLeft = x; }
+          once = t; requestAnimationFrame(adim);
+        };
+        requestAnimationFrame(adim);
+      }
     };
     return { kaydir, formYaz, yukle: d => { Object.assign(F, d?.F); Object.assign(T, d?.T); }, durum: () => ({ F, T }) };
   }
