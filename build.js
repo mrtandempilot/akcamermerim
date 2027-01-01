@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const { kur, FIRMA } = require('./src/site.js');
 const R = JSON.parse(fs.readFileSync('colors.json', 'utf8'));
 const ALAN = 'https://akcamermer.com/';
-const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Marcellus&display=swap">';
+const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">';
 const kac = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 for (const d of ['yayin/img', 'onizleme']) { fs.rmSync(d.split('/')[0], { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true }); }
 
@@ -14,7 +14,7 @@ ort.harita = '<iframe title="Akça Mermer konumu" loading="lazy" src="https://ww
 const s = kur(R, ort);
 const isletme = JSON.stringify({ '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: FIRMA.tamAd, url: ALAN, telephone: FIRMA.telUl, address: { '@type': 'PostalAddress', streetAddress: FIRMA.adres[0], postalCode: '34520', addressLocality: 'Bahçelievler', addressRegion: 'İstanbul', addressCountry: 'TR' }, geo: { '@type': 'GeoCoordinates', latitude: 41.0020271, longitude: 28.8357972 }, hasMap: FIRMA.harita });
 for (const y of s.yollar) {
-  const p = s.sayfa(y), dosya = (y || 'index') + '.html', g = y.startsWith('renk-') ? y.slice(5) + '-l' : 'maxton-verde-luna-s2';
+  const p = s.sayfa(y), dosya = (y || 'index') + '.html', g = y.startsWith('renk-') ? y.slice(5) + '-l' : 'maxton-verde-luna-h';
   fs.writeFileSync('yayin/' + dosya, `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${p.baslik}</title>
 <meta name="description" content="${kac(p.ozet)}"><link rel="canonical" href="${ALAN}${y ? dosya : ''}"><meta property="og:title" content="${kac(p.baslik)}"><meta property="og:description" content="${kac(p.ozet)}"><meta property="og:image" content="${ALAN}img/${g}.webp"><meta property="og:locale" content="tr_TR">
 ${FONT}<link rel="stylesheet" href="site.css">${y ? '' : `<script type="application/ld+json">${isletme}</script>`}</head><body>
@@ -35,7 +35,7 @@ const yaz = ad => { fs.writeFileSync(`onizleme/${ad}.json`, JSON.stringify(paket
 for (const b of [...new Set(R.map(r => r.b))]) { for (const r of R.filter(r => r.b === b)) { paket[r.id + '-t'] = uri(r.id + '-t.webp'); harita[r.id + '-t'] = 't-' + b.toLowerCase(); } yaz('t-' + b.toLowerCase()); }
 const kaynak = fs.readFileSync('src/site.js', 'utf8'), one = new Set([...kaynak.matchAll(/'((?:maxton|belenco)-[a-z-]+)'/g)].map(m => m[1]));
 for (const oncelik of [true, false]) { for (const r of R.filter(r => one.has(r.id) === oncelik)) {
-  for (const k of ['l', ...Array.from({ length: r.sc }, (_, i) => 's' + (i + 1))]) { const u = uri(`${r.id}-${k}.webp`); paket[`${r.id}-${k}`] = u; harita[`${r.id}-${k}`] = 'd-' + n; boy += u.length; }
+  for (const k of ['l', ...Array.from({ length: r.sc }, (_, i) => 's' + (i + 1)), ...(fs.existsSync(`img/${r.id}-h.webp`) ? ['h'] : [])]) { const u = uri(`${r.id}-${k}.webp`); paket[`${r.id}-${k}`] = u; harita[`${r.id}-${k}`] = 'd-' + n; boy += u.length; }
   if (boy > 9e5) yaz('d-' + n++);
 } if (boy) yaz('d-' + n++); }
 fs.writeFileSync('onizleme/renkler.js', 'const RENKLER=' + JSON.stringify(R) + ';\nconst PAKET=' + JSON.stringify(harita) + ';');

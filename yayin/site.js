@@ -32,6 +32,18 @@ const ISLER = [
   { ad: 'Duvar ve cephe', g: ['maxton-roccia-deserto', 1], y: 'Şömine, televizyon duvarı ve cephe kaplaması. Büyük plakalar derz sayısını azaltır.', s: 'Duvarın eni, boyu ve bir fotoğrafı' },
 ];
 
+const svg = (ic, ek = '') => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${ek}>${ic}</svg>`;
+const IK = {
+  ok: svg('<path d="M4 12h16M14 6l6 6-6 6"/>'),
+  geri: svg('<path d="M20 12H4M10 6l-6 6 6 6"/>'),
+  tel: svg('<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>'),
+  wa: svg('<path d="M3.5 20.5l1.3-4.6a8.5 8.5 0 1 1 3.3 3.3zM9 8.5c0 3.5 3 6.5 6.5 6.500l1-1.8-2-1-1 .9a5 5 0 0 1-2.6-2.600l.9-1-1-2z"/>'),
+  kare: svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
+};
+// Geçici işaret: gerçek logo gelince burası değişir
+const ISARET = '<svg class="isaret" viewBox="0 0 44 36" width="40" height="33" aria-hidden="true"><path fill="currentColor" d="M17 1h9l17 34h-10z"/><path class="yesil" d="M15 5l5 10-10 20H1z"/><path class="yesil" d="M16 27l4-8 4 8z"/></svg>';
+const LOGO = `${ISARET}<span>${FIRMA.ad}</span>`;
+
 const kac = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const kucuk = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
 
@@ -46,11 +58,11 @@ function kur(RENKLER, ORTAM) {
 
   const kart = r => `<a class="kart" href="${url('renk-' + r.id)}">${img(r.id, 't', '')}<b>${kac(r.n)}</b><span>${r.b}${r.c ? ' ' + r.c : ''}, ${MARKALAR[r.b].m.toLowerCase()}</span></a>`;
 
-  const ust = aktif => `<header class="ust"><a class="logo" href="${url('')}">Akça Mermer</a>
+  const ust = aktif => `<header class="ust${aktif ? '' : ' saydam'}"><a class="logo" href="${url('')}">${LOGO}</a>
 <nav aria-label="Ana menü">${[['katalog', 'Renkler'], ['hizmetler', 'Hizmetler'], ['iletisim', 'İletişim']].map(([r, a]) => `<a href="${url(r)}"${r === aktif ? ' aria-current="page"' : ''}>${a}</a>`).join('')}</nav>
-<a class="ara" href="tel:${FIRMA.telUl}">${FIRMA.tel}</a></header>`;
+<a class="ara" href="tel:${FIRMA.telUl}">${IK.tel}${FIRMA.tel}</a><a class="dugme kisa" href="${url('iletisim')}">Teklif Al ${IK.ok}</a></header>`;
 
-  const alt = () => `<footer class="alt"><div><p class="logo">Akça Mermer</p><p>Mutfak ve banyo tezgahları</p></div>
+  const alt = () => `<footer class="alt"><div><p class="logo">${LOGO}</p><p>Mutfak ve banyo tezgahları</p></div>
 <div><p>${FIRMA.adres.join('<br>')}</p><p><a href="${FIRMA.harita}" ${dis}>Yol tarifi al</a></p></div>
 <div><p><a href="tel:${FIRMA.telUl}">${FIRMA.tel}</a></p><p><a href="${wa('Merhaba, tezgah için bilgi almak istiyorum.')}" ${dis}>WhatsApp'tan yazın</a></p></div>
 <p class="ince">Ürün görselleri ilgili markaların kataloglarından alınmıştır. Ekrandaki renk gerçeğinden farklı görünebilir.</p></footer>
@@ -67,12 +79,14 @@ function kur(RENKLER, ORTAM) {
     const serit = SERIT.map(bul).filter(Boolean);
     return `<section class="serit" aria-label="Renk kataloğundan"><p><b>Renk kataloğu</b><a href="${url('katalog')}">${R.length} rengin tümü</a></p>
 <div class="akan">${serit.map(r => oge(r)).join('')}${serit.map(r => oge(r, 1)).join('')}</div></section>
-<section class="kahraman"><div class="sahne" id="sahne">${img(h.id, 's2', 'Verde Luna porselen tezgahlı mutfak', 1)}</div>
-<div class="levha"><h1>Mutfak ve banyo tezgahı, ölçünüze göre</h1>
+<section class="kahraman"><div class="sahne" id="sahne">${img(h.id, 'h', `${tam(h)} uygulama görseli`, 1)}</div>
+<div class="levha"><p class="ust-yazi">Doğallığın zarafeti</p><h1>Mutfak ve <br>banyo tezgahı, <br><em>ölçünüze göre</em></h1>
 <p>Bahçelievler'deki atölyemizde kesiyor, evinize monte ediyoruz.</p>
-<div class="sira"><a class="dugme" href="${wa('Merhaba, tezgah için teklif almak istiyorum.')}" ${dis}>WhatsApp'tan teklif al</a><a class="dugme cizgi" href="${url('katalog')}">Renklere bakın</a></div></div></section>
-<section class="raf" aria-label="Taş seçin, mutfakta görün"><p id="sahneAd">Mutfakta görmek için bir taş seçin: <a href="${url('renk-' + h.id)}">${kac(tam(h))}</a></p>
-<div class="plakalar">${v.map((r, i) => `<button type="button" data-v="${r.id}" aria-pressed="${!i}" aria-label="${kac(tam(r))}">${img(r.id, 'l', '', 1)}</button>`).join('')}</div></section>
+<div class="sira"><a class="dugme" href="${wa('Merhaba, tezgah için teklif almak istiyorum.')}" ${dis}>${IK.wa}WhatsApp'tan Teklif Al ${IK.ok}</a><a class="dugme cam" href="${url('katalog')}">${IK.kare}Renkleri Keşfet ${IK.ok}</a></div>
+<p id="sahneAd"><span>Mutfakta görmek için bir taş seçin:</span> <a href="${url('renk-' + h.id)}">${kac(tam(h))}</a></p></div></section>
+<section class="raf" aria-label="Taş seçin, mutfakta görün"><div class="raf-ad"><h2>Mermer Renkleri</h2><p>Zamansız desenler, modern yaşam alanları için.</p></div>
+<div class="plakalar">${v.map((r, i) => `<button type="button" data-v="${r.id}" aria-pressed="${!i}" aria-label="${kac(tam(r))}" title="${kac(tam(r))}">${img(r.id, 'l', '', 1)}</button>`).join('')}</div>
+<div class="oklar"><button type="button" data-adim="-1" aria-label="Önceki taş" disabled>${IK.geri}</button><button type="button" data-adim="1" aria-label="Sonraki taş">${IK.ok}</button></div></section>
 <section class="bant"><h2>Rengine göre seçin</h2><div class="tonlar">${TONLAR.map(t => {
       const o = { Beyaz: 'maxton-statuario', 'Bej ve krem': 'maxton-beige-onyx', Gri: 'maxton-mystic-gold', Siyah: 'maxton-sahara-noir', Kahve: 'maxton-terra-nova-noche', Renkli: 'maxton-sunray' }[t];
       const r = bul(o) || R.find(x => x.t === t); return r ? `<a href="${url('katalog')}" data-ton="${t}">${img(r.id, 'l', '')}<span><b>${t}</b>${say(x => x.t === t)} renk</span></a>` : ''; }).join('')}</div></section>
@@ -141,12 +155,19 @@ ${alan('ilce', 'İlçe', 'autocomplete="address-level2"')}
     const $ = s => kok.querySelector(s);
     const formYaz = () => { const g = $('#gonder'); if (g) { $('#metin').textContent = mesaj(); g.href = wa(mesaj()); } };
     kok.addEventListener('click', e => {
+      const ok = e.target.closest('[data-adim]');
+      if (ok) { const l = [...kok.querySelectorAll('[data-v]')]; l[l.findIndex(b => b.getAttribute('aria-pressed') === 'true') + +ok.dataset.adim]?.click(); return; }
       const a = e.target.closest('[data-ton],[data-mal],[data-renk],[data-is],[data-v]'); if (!a) return;
       const d = a.dataset;
       if (d.v) {
         const r = bul(d.v); kok.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b === a));
-        $('#sahne').innerHTML = img(r.id, r.id === VITRIN[0] ? 's2' : 's1', `${tam(r)} uygulama görseli`, 1); resimle($('#sahne'));
-        const l = $('#sahneAd a'); l.textContent = tam(r); l.href = url('renk-' + r.id); return;
+        const l8 = [...kok.querySelectorAll('[data-v]')], i = l8.indexOf(a);
+        $('[data-adim="-1"]').disabled = !i; $('[data-adim="1"]').disabled = i === l8.length - 1;
+        const s = a.parentElement; s.scrollTo({ left: a.offsetLeft - s.offsetLeft - (s.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+        $('#sahne').innerHTML = img(r.id, 'h', `${tam(r)} uygulama görseli`, 1); resimle($('#sahne'));
+        const l = $('#sahneAd a'); l.textContent = tam(r); l.href = url('renk-' + r.id);
+        if (innerWidth <= 640) $('.raf').scrollIntoView({ block: 'end', behavior: 'smooth' }); // telefonda görsel ekranda kalsın
+        return;
       }
       if (d.ton || d.mal) { Object.assign(F, { q: '', b: '', f: '', t: d.ton || '', mal: d.mal || '' }); }
       if (d.renk) T.renk = d.renk;
