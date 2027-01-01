@@ -58,6 +58,9 @@ function kur(RENKLER, ORTAM) {
 
   const kart = r => `<a class="kart" href="${url('renk-' + r.id)}">${img(r.id, 't', '')}<b>${kac(r.n)}</b><span>${r.b}${r.c ? ' ' + r.c : ''}, ${MARKALAR[r.b].m.toLowerCase()}</span></a>`;
 
+  // İkinci kopya aynalanıp sola eklenir: yazının arkası düz siyah kalmaz
+  const buyuk = r => img(r.id, 'h', `${tam(r)} uygulama görseli`, 1) + img(r.id, 'h', '', 1);
+
   const ust = aktif => `<header class="ust${aktif ? '' : ' saydam'}"><a class="logo" href="${url('')}">${LOGO}</a>
 <nav aria-label="Ana menü">${[['katalog', 'Renkler'], ['hizmetler', 'Hizmetler'], ['iletisim', 'İletişim']].map(([r, a]) => `<a href="${url(r)}"${r === aktif ? ' aria-current="page"' : ''}>${a}</a>`).join('')}</nav>
 <a class="ara" href="tel:${FIRMA.telUl}">${IK.tel}${FIRMA.tel}</a><a class="dugme kisa" href="${url('iletisim')}">Teklif Al ${IK.ok}</a></header>`;
@@ -79,7 +82,7 @@ function kur(RENKLER, ORTAM) {
     const serit = SERIT.map(bul).filter(Boolean);
     return `<section class="serit" aria-label="Renk kataloğundan"><p><b>Renk kataloğu</b><a href="${url('katalog')}">${R.length} rengin tümü</a></p>
 <div class="akan">${serit.map(r => oge(r)).join('')}${serit.map(r => oge(r, 1)).join('')}</div></section>
-<section class="kahraman"><div class="sahne" id="sahne">${img(h.id, 'h', `${tam(h)} uygulama görseli`, 1)}</div>
+<section class="kahraman"><div class="sahne" id="sahne">${buyuk(h)}</div>
 <div class="levha"><p class="ust-yazi">Doğallığın zarafeti</p><h1>Mutfak ve <br>banyo tezgahı, <br><em>ölçünüze göre</em></h1>
 <p>Bahçelievler'deki atölyemizde kesiyor, evinize monte ediyoruz.</p>
 <div class="sira"><a class="dugme" href="${wa('Merhaba, tezgah için teklif almak istiyorum.')}" ${dis}>${IK.wa}WhatsApp'tan Teklif Al ${IK.ok}</a><a class="dugme cam" href="${url('katalog')}">${IK.kare}Renkleri Keşfet ${IK.ok}</a></div>
@@ -164,7 +167,7 @@ ${alan('ilce', 'İlçe', 'autocomplete="address-level2"')}
         const l8 = [...kok.querySelectorAll('[data-v]')], i = l8.indexOf(a);
         $('[data-adim="-1"]').disabled = !i; $('[data-adim="1"]').disabled = i === l8.length - 1;
         const s = a.parentElement; s.scrollTo({ left: a.offsetLeft - s.offsetLeft - (s.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
-        $('#sahne').innerHTML = img(r.id, 'h', `${tam(r)} uygulama görseli`, 1); resimle($('#sahne'));
+        $('#sahne').innerHTML = buyuk(r); resimle($('#sahne'));
         const l = $('#sahneAd a'); l.textContent = tam(r); l.href = url('renk-' + r.id);
         if (innerWidth <= 640) $('.raf').scrollIntoView({ block: 'end', behavior: 'smooth' }); // telefonda görsel ekranda kalsın
         return;

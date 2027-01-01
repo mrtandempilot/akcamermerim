@@ -28,15 +28,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .ince{font-size:14px;color:var(--soluk);margin-top:16px}
 
 .serit{display:none}
-.kahraman{position:relative;display:flex;align-items:center;min-height:clamp(600px,calc(100vh - 142px),800px);padding:96px max(5vw,18px,calc((100vw - 1240px)/2)) 52px;background:var(--gece);color:#f6f2ec;overflow:hidden}
+.kahraman{position:relative;display:flex;align-items:center;min-height:clamp(600px,calc(100vh - 168px),800px);padding-block:96px 52px;background:var(--gece);color:#f6f2ec;overflow:hidden}
 .sahne{position:absolute;inset:0 0 0 auto;width:min(74vw,1500px)}
-.sahne img{height:100%;background:none;object-position:center 56%;mask-image:linear-gradient(90deg,#0000,#0006 16%,#000 42%)}
+.sahne img{position:absolute;inset:0;height:100%;background:none;object-position:center 56%}
+.sahne img+img{transform:translateX(-100%) scaleX(-1)}
+.sahne::after{content:"";position:absolute;inset:0 0 0 -100vw;background:linear-gradient(#0000 70%,#1b181633),linear-gradient(90deg,#1b1816f2 calc(100% - 74vw),#1b1816c7 calc(100% - 64vw),#1b181600 calc(100% - 43vw)),#c98a4a14}
 .levha{position:relative;max-width:470px}
-.levha h1{font-size:clamp(40px,4.1vw,58px);font-weight:400;line-height:1.06;text-wrap:initial}.levha em{font-style:normal;color:var(--adacayi)}
+.levha h1{font-size:clamp(40px,4.2vw,62px);font-weight:400;line-height:1.06;text-wrap:initial}.levha em{font-style:normal;color:var(--adacayi)}
 .levha p{margin:18px 0 24px;font-size:18px;max-width:330px}
 .levha .ust-yazi{font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 16px}
 .kahraman .sira{width:max-content;max-width:90vw}
 .levha #sahneAd{margin:28px 0 0;padding:4px 0 4px 18px;border-left:1px solid #fff9;font-size:15px;max-width:none}#sahneAd a{color:#fff;display:inline-block}
+.saydam,.kahraman,.raf{--yan:max(4vw,18px,calc((100vw - 1400px)/2));padding-inline:var(--yan)}
 .raf{position:relative;z-index:1;display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:-26px;padding-block:24px;background:var(--zemin);border-radius:26px 26px 0 0}
 .raf h2{font-size:24px;margin-bottom:8px}.raf p{margin:0;font-size:15px;color:var(--soluk)}
 .plakalar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;padding:5px}
@@ -96,7 +99,7 @@ pre{margin:6px 0 0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
  .filtre{grid-template-columns:1fr 1fr}.filtre label:first-child{grid-column:1/-1}
  .tonlar{grid-template-columns:repeat(3,minmax(0,1fr))}.tonlar img{height:190px}
  .adim{grid-template-columns:1fr 1fr}
- .sahne img{mask-image:linear-gradient(90deg,#0000,#0005 30%,#000 75%)}
+ .sahne::after{background:linear-gradient(90deg,#1b1816f0 calc(100% - 74vw),#1b1816bf calc(100% - 50vw),#1b181600 calc(100% - 14vw))}
  .ara{display:none}.ust{grid-template-columns:1fr auto auto}
  .raf{grid-template-columns:minmax(0,1fr) auto;gap:14px 20px}.plakalar{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(8,minmax(92px,1fr));overflow-x:auto;scrollbar-width:none;position:relative}
 }
@@ -109,8 +112,8 @@ pre{margin:6px 0 0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
  .akan{display:flex;gap:8px;overflow-x:auto;padding-left:18px;scrollbar-width:none}.akan::-webkit-scrollbar{display:none}
  .akan a{flex:0 0 104px;color:#f3efe9;text-decoration:none;font-size:14px;line-height:1.25}
  .akan img{height:84px;margin-bottom:6px}.akan span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .kahraman{display:block;min-height:0;padding:min(68vw,320px) 18px 48px}
- .sahne{inset:0 0 auto;width:auto;height:min(118vw,520px)}.sahne img{object-position:center 60%;mask-image:linear-gradient(#000 42%,#0007 62%,#0000)}
+ .kahraman{display:block;min-height:0;padding-block:min(68vw,320px) 48px}
+ .sahne{inset:0 0 auto;width:auto;height:min(118vw,520px)}.sahne::after,.sahne img+img{display:none}.sahne img{object-position:center 60%;mask-image:linear-gradient(#000 42%,#0007 62%,#0000)}
  .levha h1{font-size:clamp(36px,10.5vw,46px);text-shadow:0 1px 18px #0009}.levha .ust-yazi{text-shadow:0 1px 8px #000c}.levha p{margin:14px 0 20px}
  .kahraman .sira{display:none}#sahneAd span{display:block}#sahneAd a{padding:4px 0}.levha #sahneAd{margin-top:18px}.raf{scroll-margin-bottom:60px}
  .plakalar{margin-right:-18px}
